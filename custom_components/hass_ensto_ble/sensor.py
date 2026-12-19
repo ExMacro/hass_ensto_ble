@@ -134,6 +134,15 @@ class EnstoTemperatureSensor(EnstoRealTimeSensor):
 
         self._attr_unique_id = f"{dr.format_mac(self._manager.mac_address)}_{sensor_type}_temp"
 
+    @property
+    def available(self) -> bool:
+        """Return False while the thermostat reports no valid temperature.
+
+        Firmware 1.6.6 reports -277.1 for the sensor the heating mode doesn't use
+        after a power cut. The parser turns it into None.
+        """
+        return super().available and self.native_value is not None
+
 class EnstoStateSensor(EnstoRealTimeSensor):
     """State sensor for Ensto thermostat."""
 
