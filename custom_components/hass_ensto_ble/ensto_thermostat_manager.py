@@ -116,7 +116,8 @@ class EnstoThermostatManager:
         """Clean up the connection."""
         await self._disconnect_stale_client()
         try:
-            if self.client and self.client.is_connected:
+            # Also when not connected: a dropped client still holds its D-Bus connection
+            if self.client:
                 await self.client.disconnect()
         except Exception as e:
             _LOGGER.debug("Error during cleanup disconnect: %s", e)
@@ -132,6 +133,14 @@ class EnstoThermostatManager:
 
                 # A failed connection left open would block the device from reconnecting
                 await self._disconnect_stale_client()
+
+                # A client the device dropped keeps its own D-Bus connection open until
+                # disconnect() is called; replacing it without that leaked one connection
+                # per dropout until dbus-daemon's per-user limit (256) was hit and all
+                # Bluetooth in Home Assistant stopped working.
+                if self.client is not None:
+                    self._stale_client, self.client = self.client, None
+                    await self._disconnect_stale_client()
 
                 _LOGGER.debug("Finding device %s", self.mac_address)
                 device = bluetooth.async_ble_device_from_address(self.hass, self.mac_address)
