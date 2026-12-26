@@ -276,7 +276,7 @@ Some users need additional pairing via terminal to establish a Bluetooth connect
 
 Incorrect internal time (e.g., years in the future or past) is commonly caused by a weak or dead RTC backup battery.
 
-1. Replace the CR1225 battery (see device installation manual)
+1. Replace the backup battery (see device installation manual): CR1225 in ECO16BT and ECO10BT, CR1632 in ELTE6-BT and EPHE5-BT
 2. The integration synchronizes the time automatically on the next update
 
 ### Bluetooth Proxies
