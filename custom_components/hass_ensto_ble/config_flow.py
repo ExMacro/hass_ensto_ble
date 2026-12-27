@@ -103,6 +103,9 @@ class EnstoConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 return self.async_abort(
                     reason="Connection and authentication with the device failed. Please try again."
                 )
+            finally:
+                # The integration opens its own connection after the device is added
+                await self._manager.cleanup()
             
             # Create config entry with device info and currency
             model = self._manager.model_number or "Unknown Model"
