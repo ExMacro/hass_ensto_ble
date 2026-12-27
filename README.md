@@ -287,8 +287,8 @@ See [Bluetooth Proxies](docs/bluetooth-proxies.md) for recommended hardware, set
 
 ### Device Name Writing (Home Assistant OS 16.2+)
 
-Device names cannot be changed via Home Assistant on systems using BlueZ 5.82 or newer (Home Assistant OS 16.2+).
+Device names cannot be changed via Home Assistant on systems using BlueZ 5.80 or newer (Home Assistant OS 16.2+).
 
-**Cause:** BlueZ 5.82+ enforces strict Bluetooth standards and blocks client-side writes to GAP (Generic Access Profile) characteristics, including UUID 2A00 (Device Name).
+**Cause:** BlueZ 5.80+ by default blocks client-side writes to GAP (Generic Access Profile) characteristics, including UUID 2A00 (Device Name).
 
 **Workaround:** Use Ensto's official mobile application (iOS/Android) to change the device name. The integration reads and displays the device name in Home Assistant.
