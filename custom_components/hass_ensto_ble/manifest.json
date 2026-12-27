@@ -1,6 +1,7 @@
 {
     "domain": "hass_ensto_ble",
     "name": "Hass Ensto BLE",
+    "categories": ["climate.thermostats_heating"],
     "codeowners": ["@ExMacro"],
     "config_flow": true,
     "dependencies": ["bluetooth_adapters", "bluetooth"],
