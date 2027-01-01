@@ -5,20 +5,26 @@
 
 # Hass Ensto BLE
 
-Custom component to read and write data from Ensto BLE thermostats.
+Home Assistant custom integration for Ensto Bluetooth thermostats, which control electric floor heating and electric heaters. It reads the thermostat's data and changes its settings locally over Bluetooth, without a cloud service.
 
 ## Compatibility
 
 - **Tested environment:** Raspberry Pi 4, Raspberry Pi 5, Home Assistant OS 18.5, Supervisor 2026.12.2, Core 2026.12.2
 - **Supported devices:** Ensto ELTE6-BT, ECO10BT, ECO16BT, and EPHE5-BT thermostats (should work with all Ensto thermostats supporting the same BLE Interface Description)
-- **Multi-device support:** Works with multiple thermostats and ESP32 Bluetooth proxies
+- **Multi-device support:** Works with multiple thermostats and [ESPHome Bluetooth proxies](docs/bluetooth-proxies.md)
 - **Installation type:** Developed and tested only with Home Assistant OS. Other installation types are not guaranteed to work.
 
 > **Note:** This is a hobby project under active development.
 
 ## Installation
 
-### HACS
+### Marketplace (Home Assistant 2026.11 or newer)
+
+1. Navigate to **Settings → Marketplace** and search for `Hass Ensto BLE`
+2. Open the repository and select **Install**
+3. If the setup page does not open, navigate to **Settings → Devices & services → Add Integration** and search for "Hass Ensto BLE"
+
+### HACS (older Home Assistant versions)
 
 1. Search for `HASS Ensto BLE` in HACS default repositories
 2. Download the latest release
@@ -88,7 +94,7 @@ Enable the thermostat's built-in adaptive temperature adjustment.
 Configure automatic daylight saving time adjustments.
 
 1. Navigate to **Settings → Devices & services → [Your thermostat]**
-2. Find the **Daylight saving** switch
+2. Find the **Automatic daylight saving** switch
 3. Toggle on or off as needed
 
 The device automatically converts between UTC and local time based on this setting.
@@ -282,6 +288,17 @@ Incorrect internal time (e.g., years in the future or past) is commonly caused b
 ### Bluetooth Proxies
 
 See [Bluetooth Proxies](docs/bluetooth-proxies.md) for recommended hardware, setup and troubleshooting.
+
+## Removing the Integration
+
+1. Navigate to **Settings → Devices & services → Hass Ensto BLE**
+2. Open the three-dot menu of the thermostat and select **Delete**. Repeat for each thermostat
+3. Uninstall the integration:
+   - **Home Assistant 2026.11 or newer:** Home Assistant asks whether to uninstall the integration when you delete the last thermostat. You can also uninstall it later in **Settings → Marketplace**
+   - **Older versions:** Remove **Hass Ensto BLE** in HACS
+4. Restart Home Assistant
+
+The thermostat keeps its settings. Deleting a thermostat from Home Assistant also removes its stored pairing data, so adding it again requires pairing mode.
 
 ## Known Limitations
 
