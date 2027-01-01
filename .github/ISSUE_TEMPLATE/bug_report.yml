@@ -35,7 +35,7 @@ body:
     id: integration_version
     attributes:
       label: Integration version
-      description: Shown in HACS and in Settings → Devices & services → Hass Ensto BLE.
+      description: Shown in Settings → Devices & services → Hass Ensto BLE, and in the Marketplace or HACS.
       placeholder: v0.6.4
     validations:
       required: true
