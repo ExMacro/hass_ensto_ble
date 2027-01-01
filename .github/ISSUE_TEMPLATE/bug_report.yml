@@ -1,0 +1,120 @@
+name: Bug report
+description: Report something that does not work as expected
+title: "[BUG] "
+labels: ["bug"]
+assignees: ["ExMacro"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem. Please check the [existing issues](https://github.com/ExMacro/hass_ensto_ble/issues?q=is%3Aissue) and the [Troubleshooting section](https://github.com/ExMacro/hass_ensto_ble#troubleshooting) first.
+  - type: checkboxes
+    id: latest_version
+    attributes:
+      label: Before you start
+      options:
+        - label: I am using the [latest version](https://github.com/ExMacro/hass_ensto_ble/releases/latest) of the integration, or a newer beta.
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: If you know how to make the problem happen again, list the steps.
+      placeholder: |
+        1. Turn on Vacation mode
+        2. Wait 30 seconds
+        3. ...
+  - type: input
+    id: integration_version
+    attributes:
+      label: Integration version
+      description: Shown in HACS and in Settings → Devices & services → Hass Ensto BLE.
+      placeholder: v0.6.4
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      description: Core version, and the Operating System version if you use it. Shown in Settings → About.
+      placeholder: Core 2026.12.3, Operating System 17.0
+    validations:
+      required: true
+  - type: dropdown
+    id: installation
+    attributes:
+      label: Home Assistant installation type
+      description: |
+        Please note that Home Assistant officially supports only these two installation types. This integration has been tested only on Home Assistant OS.
+
+        You can find the type in Settings → System → Repairs → three-dot menu → System information.
+      options:
+        - Home Assistant OS
+        - Home Assistant Container
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Host device
+      description: The computer that runs Home Assistant. Mention it if Home Assistant runs in a virtual machine.
+      placeholder: Raspberry Pi 4
+  - type: dropdown
+    id: model
+    attributes:
+      label: Thermostat model
+      description: Select all models that have the problem.
+      multiple: true
+      options:
+        - ECO16BT
+        - ECO10BT
+        - ELTE6-BT
+        - EPHE5-BT
+        - Other (tell us in Additional information)
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Thermostat firmware version
+      description: Shown on the thermostat's device page in Home Assistant. Write "unknown" if the thermostat can't be added.
+      placeholder: 1.14.4
+    validations:
+      required: true
+  - type: dropdown
+    id: bluetooth
+    attributes:
+      label: Bluetooth connection
+      description: How does Home Assistant connect to the thermostat?
+      multiple: true
+      options:
+        - Built-in Bluetooth adapter
+        - USB Bluetooth adapter
+        - ESPHome Bluetooth proxy
+        - Other or not sure
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Debug log
+      description: |
+        A debug log is often the fastest way to find the cause:
+        1. Go to Settings → Devices & services → Hass Ensto BLE and select **Enable debug logging** in the three-dot menu.
+        2. Make the problem happen again.
+        3. Disable debug logging. Home Assistant downloads the log file.
+
+        The log contains the Bluetooth addresses and names of your thermostats, and can contain data from other integrations. Check it before sharing, because this issue is public.
+      placeholder: Drag and drop the log file here, or paste the relevant lines.
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional information
+      description: Screenshots, the model of your Bluetooth adapter or proxy, or anything else that might help.
